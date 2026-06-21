@@ -1,4 +1,4 @@
-# 💘 Chemistry Planner
+# 💘 Chemistry Planner 🧪
 
 **Plan a date two people will actually both enjoy — not just the one who picked the restaurant.**
 
