@@ -1,0 +1,19 @@
+{# Expects `active_step` (1-4) to be set by the including template #}
+<div class="progress-tracker">
+    {% for step in [
+        (1, 'Create Request'),
+        (2, 'Partner Input'),
+        (3, 'Preference Match'),
+        (4, 'Final Plan')
+    ] %}
+        {% set step_num = step[0] %}
+        {% set step_label = step[1] %}
+        <div class="progress-step {% if step_num < active_step %}is-done{% elif step_num == active_step %}is-active{% endif %}">
+            <div class="progress-circle">{% if step_num < active_step %}&#10003;{% else %}{{ step_num }}{% endif %}</div>
+            <div class="progress-label">{{ step_label }}</div>
+        </div>
+        {% if step_num < 4 %}
+            <div class="progress-connector {% if step_num < active_step %}is-done{% endif %}"></div>
+        {% endif %}
+    {% endfor %}
+</div>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chemistry Planner</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; }
+        button { background: #e91e63; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Chemistry Planner</h1>
+    <p>Plan a date that works for both of you.</p>
+    <form action="/create-request" method="POST">
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="initiator_name" required placeholder="Alex">
+        </div>
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" name="location" required placeholder="e.g. London">
+        </div>
+        <div class="form-group">
+            <label>Date & Time Preference</label>
+            <input type="datetime-local" name="date_time" required>
+        </div>
+        <div class="form-group">
+            <label>Relationship Stage</label>
+            <select name="relationship_stage">
+                <option value="getting to know each other">Getting to know each other</option>
+                <option value="dating" selected>Dating</option>
+                <option value="long-term">Long-term</option>
+                <option value="married/established">Married / Established</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Duration</label>
+            <select name="duration">
+                <option value="1-2 hours">Short (1-2 hours)</option>
+                <option value="2-4 hours" selected>Standard (2-4 hours)</option>
+                <option value="4+ hours">Long (4+ hours)</option>
+                <option value="full day">Full Day</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Interests (comma separated)</label>
+            <input type="text" name="interests" placeholder="food, art, music, walking">
+        </div>
+        <div class="form-group">
+            <label>Date Intention (Why?)</label>
+            <select name="intention">
+                <option value="first date">First Date</option>
+                <option value="anniversary">Anniversary</option>
+                <option value="casual catch-up" selected>Casual Catch-up</option>
+                <option value="surprise date">Surprise Date</option>
+                <option value="reconnecting">Reconnecting</option>
+                <option value="trying something new">Trying something new</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Vibe</label>
+            <select name="vibe">
+                <option value="romantic">Romantic</option>
+                <option value="playful">Playful</option>
+                <option value="relaxed" selected>Relaxed</option>
+                <option value="adventurous">Adventurous</option>
+                <option value="cozy">Cozy</option>
+                <option value="cultural">Cultural</option>
+                <option value="active">Active</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Activity Level</label>
+            <select name="activity_level">
+                <option value="low">Low (Chill/Sitting)</option>
+                <option value="medium" selected>Medium (Walking/Mingling)</option>
+                <option value="high">High (Sporty/High Energy)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Travel Preference (How?)</label>
+            <select name="travel_pref">
+                <option value="walkable">Walkable only</option>
+                <option value="short taxi" selected>Short taxi/drive</option>
+                <option value="adventurous">Willing to travel</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Avoid (comma separated)</label>
+            <input type="text" name="avoided_activities" placeholder="e.g. loud clubs, seafood">
+        </div>
+        <div class="form-group">
+            <label>Dietary Preferences / Allergies</label>
+            <input type="text" name="dietary_pref" placeholder="e.g. Vegan, No nuts">
+        </div>
+        <div class="form-group">
+            <label>Budget ($)</label>
+            <input type="number" name="budget" value="100">
+        </div>
+        <button type="submit">Generate Invitation for Partner</button>
+    </form>
+</body>
+</html>

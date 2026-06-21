@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% import 'plan_components.html' as components %}
+    <title>Your Date Plan - Chemistry Planner</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .chemistry-analysis {
+            background-color: #fff0f3;
+            border-left: 4px solid #ff4d6d;
+        }
+        .score-pill {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white p-4 text-center">
+                        <h1 class="h3 mb-3">{{ plan.title }}</h1>
+                        <div class="d-flex justify-content-center gap-2">
+                            <div class="score-pill">Match Score: {{ plan.preference_match_score }}%</div>
+                            <div class="score-pill">Chemistry Score: <strong>{{ plan.chemistry_score }}%</strong></div>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        
+                        {% if plan.preference_match_summary %}
+                        <div class="chemistry-analysis p-3 mb-4 rounded shadow-sm">
+                            <h6 class="fw-bold mb-1" style="color: #ff4d6d;">Compatibility Summary</h6>
+                            <p class="mb-0 small text-dark">{{ plan.preference_match_summary }}</p>
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-4 text-center">
+                            <span class="badge bg-info text-dark">Weather: {{ plan.weather_summary.condition }}</span>
+                        </div>
+
+                        <h4 class="mb-3 border-bottom pb-2">The Itinerary</h4>
+                        {{ components.render_itinerary(plan.activities) }}
+
+                        <div class="alert alert-warning text-center mt-4">
+                            <p class="mb-0 lead"><em>"{{ plan.charm_line }}"</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

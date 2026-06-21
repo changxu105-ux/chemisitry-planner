@@ -1,0 +1,99 @@
+{% macro plan_scripts(plan) %}
+<script>
+    function copyPlanToClipboard() {
+        try {
+            const title = document.querySelector('h1').innerText;
+            const score = "{{ plan.chemistry_score }}%";
+            const weather = "{{ plan.weather_summary.condition }} ({{ plan.weather_summary.temperature }})";
+            
+            let text = `📅 ${title}\n✨ Chemistry Score: ${score}\n🌤 Weather: ${weather}\n\nITINERARY:\n`;
+            
+            const activities = document.querySelectorAll('.itinerary-list .card-body');
+            const travelBadges = document.querySelectorAll('.travel-badge');
+            
+            activities.forEach((activity, index) => {
+                const name = activity.querySelector('h5').innerText;
+                const cost = activity.querySelector('.text-success').innerText;
+                const category = activity.querySelector('.text-muted').innerText;
+                text += `- ${name} (${category}) [${cost}]\n`;
+                
+                if (travelBadges[index]) {
+                    text += `  ${travelBadges[index].innerText.trim()}\n`;
+                }
+            });
+            
+            text += `\n"${document.querySelector('.lead em').innerText}"`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copyBtn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✅ Copied!';
+                btn.classList.replace('btn-outline-primary', 'btn-success');
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('btn-success', 'btn-outline-primary');
+                }, 2000);
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+                alert('Failed to copy plan. Please select and copy manually.');
+            });
+        } catch (err) {
+            console.error('Error parsing plan for copy: ', err);
+        }
+    }
+</script>
+{% endmacro %}
+
+{% macro render_itinerary(activities) %}
+<div class="itinerary-list">
+    {% for activity in activities %}
+    <div class="card mb-2 border-0 bg-white shadow-sm">
+        <div class="card-body">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ activity.name }}</h5>
+                <span class="text-success">{{ activity.cost }}</span>
+            </div>
+            <p class="mb-1 text-muted">{{ activity.category | capitalize }}</p>
+            {% if activity.notes %}
+            <small class="text-info">{{ activity.notes }}</small>
+            {% endif %}
+        </div>
+    </div>
+    
+    {% if activity.next_travel_minutes %}
+    <div class="travel-divider">
+        <span class="travel-badge">
+            🚗 ~{{ activity.next_travel_minutes }} min travel
+        </span>
+    </div>
+    {% endif %}
+    {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro render_backup_plan(backup_plan) %}
+<div class="mt-2 mb-4">
+    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#backupPlanCollapse">
+        View Weather-Safe Backup Plan
+    </button>
+    <div class="collapse mt-3" id="backupPlanCollapse">
+        <div class="card card-body text-start bg-light border-dashed">
+            <h6>{{ backup_plan.title }}</h6>
+            <ul class="list-unstyled small">
+                {% for activity in backup_plan.activities %}
+                <li>
+                    <strong>{{ activity.name }}</strong> ({{ activity.category }})
+                    {% if activity.next_travel_minutes %}
+                    <br><span class="text-muted small">➔ {{ activity.next_travel_minutes }} min travel to next stop</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            <div class="mt-2 pt-2 border-top">
+                <small class="text-warning fw-bold text-uppercase" style="font-size: 0.7rem;">Charm Line</small>
+                <p class="mb-0 text-muted small"><em>"{{ backup_plan.charm_line }}"</em></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endmacro %}

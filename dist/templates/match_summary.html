@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chemistry Planner - Match Summary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { max-width: 650px; }
+        .score-circle {
+            width: 100px; height: 100px; border-radius: 50%;
+            background: var(--color-primary); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; font-weight: bold; margin: 20px 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .section { margin-bottom: 25px; padding-bottom: 18px; border-bottom: 1px solid var(--color-border); }
+        .interest-tag {
+            display: inline-block; background: #f5edf2; color: var(--color-primary-dark); padding: 5px 12px;
+            border-radius: 15px; margin: 4px; font-size: 0.9em; font-weight: 600;
+        }
+        .conflict { color: #d32f2f; font-style: italic; }
+    </style>
+</head>
+<body>
+    {% set active_step = 3 %}
+    {% include '_progress_tracker.html' %}
+
+    <h1>Preferences Synced!</h1>
+
+    <div class="section" style="display: flex; gap: 40px; align-items: center;">
+        <div>
+            <div class="score-circle">{{ req.match_score }}%</div>
+            <p><em>Compatibility</em></p>
+        </div>
+        <div>
+            <div class="score-circle" style="background: var(--color-accent);">{{ req.chemistry_score }}%</div>
+            <p><em>Chemistry</em></p>
+        </div>
+    </div>
+    <div class="section">
+        <div style="background: #fce4ec; border: 1px solid #f8bbd0; padding: 15px; border-radius: var(--radius-lg); text-align: center; margin-bottom: 20px;">
+            <p style="margin: 0; text-transform: uppercase; font-size: 0.8em; color: #ad1457;">Your Couple Persona</p>
+            <h2 style="margin: 5px 0; color: #880e4f;">{{ req.shared_profile.date_persona }}</h2>
+        </div>
+        <p><strong>{{ req.match_summary }}</strong></p>
+    </div>
+
+    <div class="section">
+        <h3>Shared Interests</h3>
+        {% if req.shared_interests %}
+            {% for interest in req.shared_interests %}
+                <span class="interest-tag">{{ interest }}</span>
+            {% endfor %}
+        {% else %}
+            <p>No direct interest overlaps, but that's an opportunity to try something new!</p>
+        {% endif %}
+    </div>
+
+    {% if req.conflicts %}
+    <div class="section">
+        <h3>Things to Balance</h3>
+        <ul>
+            {% for conflict in req.conflicts %}
+                <li class="conflict">{{ conflict }}</li>
+            {% endfor %}
+        </ul>
+        <p style="background: #fff3e0; padding: 10px; border-radius: 4px; font-size: 0.9em;">
+            <strong>Our Approach:</strong> {{ req.shared_profile.compromise_explanation }}
+        </p>
+    </div>
+    {% endif %}
+
+    <div style="margin-top: 30px; text-align: center;">
+        <p style="color: var(--color-text-muted);">Ready to see exactly where you're going?</p>
+        <a href="{{ url_for('view_itinerary', request_id=req.id) }}" class="btn">View Full Itinerary &rarr;</a>
+    </div>
+</body>
+</html>

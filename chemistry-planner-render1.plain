@@ -1,0 +1,115 @@
+***definitions***
+
+- :App: is a web application called Chemistry Planner.
+- :User: is a person using :App: to plan a real-life date.
+- :Initiator: is the person who starts the date planning request.
+- :Partner: is the other person invited to provide preferences.
+- :DateRequest: is an input form created by :Initiator:.
+- :PartnerInputRequest: is a shareable request sent by :Initiator: to :Partner:.
+- :PartnerPreference: is the preference input submitted by :Partner:.
+- :SharedPreferenceProfile: combines preferences from :Initiator: and :Partner:.
+- :Location: is the city or area where the date should happen.
+- :DateTimePreference: is the preferred date, time window, duration, and flexibility for the date.
+- :Budget: is the maximum total cost selected by :Initiator:.
+- :Interest: is a user preference such as food, art, music, walking, books, sports, learning, cinema, dancing, markets, or live events.
+- :DateIntention: is the reason for the date, such as first date, anniversary, casual catch-up, surprise date, reconnecting, or trying something new.
+- :Vibe: is the desired mood of the date, such as playful, romantic, relaxed, adventurous, cozy, cultural, active, or low-pressure.
+- :TravelPreference: is how far or how long the users are willing to travel between activities.
+- :AvoidedActivity: is an activity, venue type, or date style that either person explicitly wants to avoid.
+- :WeatherCondition: is the forecast condition used by :App:.
+- :PlaceResult: is a nearby place returned from mock map or places data.
+- :EventResult: is a nearby event returned from mock event data.
+- :Activity: is one recommended stop in the date itinerary.
+- :DatePlan: is a recommended itinerary containing at least three :Activity: items.
+- :BackupPlan: is a weather-safe alternative to :DatePlan:.
+- :BudgetEstimate: is the estimated total cost of :DatePlan:.
+- :TravelEstimate: is the estimated travel time between :Activity: items.
+- :SharedInterest: is an interest selected by both :Initiator: and :Partner:.
+- :PreferenceConflict: is a meaningful difference between :Initiator: and :Partner:, such as different vibes, activity levels, budgets, travel preferences, dietary needs, or avoided activities.
+- :PreferenceMatchSummary: explains shared interests, differences, compatibility signals, and planning priorities.
+- :PreferenceMatchScore: is a score from 0 to 100 showing how easy it is to satisfy both users' preferences.
+- :DateTheme: is a short title that frames the date as a coherent experience rather than a list of venues.
+- :WhyThisPlan: is a short explanation of why the full itinerary works for both people.
+- :ChemistryScore: is a score from 0 to 100 showing how memorable and emotionally suitable :DatePlan: is.
+- :CharmLine: is a short playful sentence describing the mood of :DatePlan:.
+- :CompromiseExplanation: explains how :App: balances different preferences from :Initiator: and :Partner:.
+
+***implementation reqs***
+
+- :Implementation: should use Python.
+- :Implementation: should create a simple web application.
+- :Implementation: should use mock weather, mock event, and mock place data.
+- :Implementation: should keep recommendation logic in a separate module.
+- :Implementation: should keep mock data in a separate module.
+- :Implementation: should keep preference analysis logic separate from itinerary generation logic.
+- :Implementation: should run locally from the command line.
+- :Implementation: should be suitable for a solo hackathon demo.
+- :Implementation: should allow future integration with weather APIs, map APIs, places APIs, event APIs, and LLM APIs.
+- :Implementation: should not require login for the MVP.
+- :Implementation: should generate a simple shareable invitation message instead of requiring real email or messaging integration.
+- :Implementation: should calculate :SharedInterest: items before generating recommendations.
+- :Implementation: should calculate :PreferenceConflict: items before generating recommendations.
+- :Implementation: should calculate :PreferenceMatchScore: before generating :DatePlan:.
+- :Implementation: should create :PreferenceMatchSummary: before generating :DatePlan:.
+- :Implementation: should prioritize activities that match :SharedInterest: items.
+- :Implementation: should exclude activities matching any :AvoidedActivity:.
+- :Implementation: should generate :DateTheme: and :WhyThisPlan: for each :DatePlan:.
+
+***test reqs***
+
+- :ConformanceTests: should use pytest.
+- :ConformanceTests: should include acceptance tests for :DateRequest: validation.
+- :ConformanceTests: should include acceptance tests for :PartnerPreference: submission.
+- :ConformanceTests: should include acceptance tests for combining two people's preferences.
+- :ConformanceTests: should verify that given a valid :DateRequest:, when :Initiator: submits the form, then :App: creates a :PartnerInputRequest: with a shareable invitation message.
+- :ConformanceTests: should verify that given :Partner: submits :PartnerPreference:, then preferences from both people are included in :SharedPreferenceProfile:.
+- :ConformanceTests: should verify that :SharedPreferenceProfile: identifies :SharedInterest: items.
+- :ConformanceTests: should verify that :SharedPreferenceProfile: identifies :PreferenceConflict: items.
+- :ConformanceTests: should verify that :SharedPreferenceProfile: includes :PreferenceMatchSummary:.
+- :ConformanceTests: should verify that :PreferenceMatchScore: is between 0 and 100.
+- :ConformanceTests: should verify that :DatePlan: prioritizes :SharedInterest: items.
+- :ConformanceTests: should verify that :DatePlan: excludes :AvoidedActivity: items.
+- :ConformanceTests: should verify that given conflicting preferences, then :App: includes :CompromiseExplanation:.
+- :ConformanceTests: should include acceptance tests for rainy weather recommendations.
+- :ConformanceTests: should include acceptance tests for budget constraints.
+- :ConformanceTests: should verify that :DatePlan: includes :DateTheme:.
+- :ConformanceTests: should verify that :DatePlan: includes :WhyThisPlan:.
+- :ConformanceTests: should include acceptance tests for :ChemistryScore: generation.
+
+***functional specs***
+
+- :App: should allow :Initiator: to create a :DateRequest:.
+- :DateRequest: should capture when, who, what, how, and why.
+- :DateRequest: should include :DateTimePreference:, :Location:, :Budget:, :Interest:, :Vibe:, relationship stage, activity level, :TravelPreference:, dietary preference, :AvoidedActivity:, and :DateIntention:.
+- :App: should validate that :DateRequest: includes :Location:, :DateTimePreference:, :Budget:, and at least one :Interest:.
+- :App: should allow :Initiator: to create a :PartnerInputRequest:.
+- :PartnerInputRequest: should generate a shareable invitation message.
+- :PartnerInputRequest: should ask :Partner: for preferred date or time, interests, vibe, activity level, travel preference, dietary preference, and :AvoidedActivity:.
+- :App: should allow :Partner: to submit :PartnerPreference:.
+- :App: should combine :DateRequest: and :PartnerPreference: into :SharedPreferenceProfile:.
+- :App: should identify :SharedInterest: items before generating :DatePlan:.
+- :App: should identify :PreferenceConflict: items before generating :DatePlan:.
+- :App: should create :PreferenceMatchSummary: from shared interests, conflicts, date intention, activity level, budget, travel preference, and avoided activities.
+- :App: should calculate :PreferenceMatchScore: before calculating :ChemistryScore:.
+- :App: should generate one primary :DatePlan: from :SharedPreferenceProfile:.
+- :App: should generate one :BackupPlan: from :SharedPreferenceProfile:.
+- :App: should generate a :DateTheme: for each :DatePlan:.
+- :App: should generate :WhyThisPlan: for each :DatePlan:.
+- :App: should include at least three :Activity: items in each :DatePlan:.
+- :App: should use :WeatherCondition: to decide whether outdoor activities are suitable.
+- :App: should prioritize indoor :Activity: items when :WeatherCondition: is rainy.
+- :App: should prioritize outdoor :Activity: items when :WeatherCondition: is sunny.
+- :App: should include nearby :PlaceResult: and :EventResult: options when generating :DatePlan:.
+- :App: should keep :BudgetEstimate: within :Budget: where possible.
+- :App: should include :TravelEstimate: between :Activity: items.
+- :App: should prioritize activities that match :SharedInterest: items.
+- :App: should avoid activities that either person explicitly wants to avoid.
+- :App: should explain why each :Activity: fits :SharedPreferenceProfile:.
+- :App: should use :PreferenceConflict: items to create :CompromiseExplanation:.
+- :App: should display :PreferenceMatchSummary: for :DatePlan:.
+- :App: should display :PreferenceMatchScore: for :DatePlan:.
+- :App: should display :ChemistryScore: for :DatePlan:.
+- :App: should display :DateTheme: for :DatePlan:.
+- :App: should display :WhyThisPlan: for :DatePlan:.
+- :App: should display :CharmLine: for :DatePlan:.
+- :App: should allow :User: to copy the final :DatePlan:.

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Date Itinerary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { max-width: 800px; }
+        .copy-btn { background: var(--color-success); color: white; border: none; padding: 11px 22px; border-radius: var(--radius); cursor: pointer; font-weight: bold; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+        .copy-btn:hover { background: var(--color-success-dark); }
+        .theme-header { background: linear-gradient(135deg, var(--color-secondary), var(--color-primary)); color: white; padding: 32px; border-radius: var(--radius-lg); margin-bottom: 24px; text-align: center; box-shadow: var(--shadow-md); }
+
+        .stats-row { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+        .stat-chip { flex: 1; min-width: 130px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 14px; text-align: center; box-shadow: var(--shadow-sm); }
+        .stat-chip .stat-value { font-size: 1.5em; font-weight: 800; color: var(--color-primary); }
+        .stat-chip.chemistry .stat-value { color: var(--color-accent); }
+        .stat-chip .stat-label { font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-muted); }
+        .stat-chip .stat-persona { font-size: 0.95em; font-weight: 700; color: var(--color-secondary); }
+
+        .activity-card { border-left: 5px solid var(--color-secondary); background: var(--color-surface); border-radius: var(--radius); padding: 20px; margin-bottom: 15px; position: relative; box-shadow: var(--shadow-sm); }
+        .stop-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-secondary); color: #fff; font-size: 0.75em; font-weight: 700; margin-right: 8px; }
+        .travel-tag { font-size: 0.85em; color: var(--color-text-muted); margin: 6px 0 20px 14px; display: block; border-left: 2px dashed var(--color-border); padding-left: 14px; }
+        .sidebar { background: #f6f1f4; padding: 20px; border-radius: var(--radius-lg); margin-top: 20px; }
+        .price { float: right; font-weight: bold; color: var(--color-success-dark); }
+        .narrative-section { background: #fff5f8; border: 1px solid #f8bbd0; padding: 25px; border-radius: var(--radius-lg); margin-bottom: 30px; line-height: 1.6; font-size: 1.1em; color: #444; font-style: italic; position: relative; border-left: 8px solid #f06292; }
+        .narrative-header { text-transform: uppercase; font-style: normal; font-weight: bold; color: #c2185b; font-size: 0.85em; margin-bottom: 10px; display: block; letter-spacing: 1px; }
+        .why-plan-box { background: var(--color-surface); padding: 16px; border-radius: var(--radius); margin-bottom: 16px; border: 1px solid var(--color-border); }
+    </style>
+</head>
+<body>
+    {% set active_step = 4 %}
+    {% include '_progress_tracker.html' %}
+
+    <div class="theme-header">
+        <p style="text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0; opacity: 0.85;">Date Theme</p>
+        <h1 id="plan-theme" style="margin-top: 10px;">{{ req.primary_plan.theme }}</h1>
+        <p><em id="plan-charm">"{{ req.primary_plan.charm_line }}"</em></p>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-chip" id="match-score">
+            <div class="stat-value">{{ req.shared_profile.match_score }}%</div>
+            <div class="stat-label">Match</div>
+        </div>
+        <div class="stat-chip chemistry" id="chemistry-score">
+            <div class="stat-value">{{ req.shared_profile.chemistry_score }}%</div>
+            <div class="stat-label">Chemistry</div>
+        </div>
+        <div class="stat-chip" id="couple-persona">
+            <div class="stat-persona">{{ req.shared_profile.date_persona }}</div>
+            <div class="stat-label">Couple Persona</div>
+        </div>
+        <div class="stat-chip">
+            <div class="stat-value" style="color: var(--color-success-dark);">${{ req.primary_plan.total_budget_estimate }}</div>
+            <div class="stat-label">Est. Budget</div>
+        </div>
+    </div>
+
+    <button class="copy-btn" onclick="copyItinerary()">📋 Copy Plan to Clipboard</button>
+
+    <div class="narrative-section">
+        <span class="narrative-header">The Story of Your Date</span>
+        {{ req.primary_plan.narrative }}
+    </div>
+
+    <div class="content" id="itinerary-content">
+        <h2>The Itinerary</h2>
+        {% for activity in req.primary_plan.activities %}
+            <div class="activity-card">
+                <span class="price">${{ activity.estimated_cost }}</span>
+                <h3><span class="stop-badge">{{ loop.index }}</span> {{ activity.name }}</h3>
+                <p>Type: {{ activity.activity_type.capitalize() }} | Vibe: {{ activity.vibe }}</p>
+                <p style="font-size: 0.9em; color: #555;"><strong>Why it fits:</strong> {{ activity.why_it_fits }}</p>
+            </div>
+            {% if activity.travel_time_to_next != "N/A" %}
+                <div class="travel-tag">
+                    <strong>The Flow:</strong> {{ activity.transition_note }}<br>
+                    &darr; Travel Estimate: {{ activity.travel_time_to_next }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    {% if req.backup_plan %}
+    <div class="content" style="margin-top: 50px; opacity: 0.85; border-top: 2px dashed var(--color-border); padding-top: 30px;">
+        <h2>Weather-Safe Backup Plan</h2>
+        <p><strong>Theme:</strong> {{ req.backup_plan.theme }}</p>
+        <div class="charm-line-box" style="margin-bottom: 15px; color: var(--color-secondary);">
+            <strong>The Vibe:</strong> <em>"{{ req.backup_plan.charm_line }}"</em>
+        </div>
+        <p><strong>Logic:</strong> {{ req.backup_plan.why_this_plan }}</p>
+        {% for activity in req.backup_plan.activities %}
+            <div class="activity-card" style="border-left-color: #9e9e9e;">
+                <span class="price">${{ activity.estimated_cost }}</span>
+                <h3><span class="stop-badge" style="background: #9e9e9e;">{{ loop.index }}</span> {{ activity.name }}</h3>
+                <p>{{ activity.activity_type.capitalize() }} | {{ activity.vibe }}</p>
+                <p style="font-size: 0.9em; color: #555;"><strong>Why it fits:</strong> {{ activity.why_it_fits }}</p>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="sidebar">
+        <div class="why-plan-box">
+            <h3 style="margin-top: 0;">Why this plan works</h3>
+            <p>{{ req.primary_plan.why_this_plan }}</p>
+        </div>
+
+        <p>{{ req.shared_profile.match_summary }}</p>
+
+        {% if req.shared_profile.compromise_explanation %}
+            <p><strong>The Compromise:</strong> {{ req.shared_profile.compromise_explanation }}</p>
+        {% endif %}
+    </div>
+
+    <p style="margin-top: 40px; text-align: center;"><a href="/" class="btn btn-ghost">Create another plan</a></p>
+
+    <script src="{{ url_for('static', filename='js/itinerary_actions.js') }}"></script>
+</body>
+</html>

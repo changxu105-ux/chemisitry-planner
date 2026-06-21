@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Date Itinerary</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; color: #333; }
+        .copy-btn { background: #4caf50; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 20px; }
+        .copy-btn:hover { background: #45a049; }
+        .theme-header { background: #673ab7; color: white; padding: 30px; border-radius: 8px; margin-bottom: 30px; text-align: center; }
+        .activity-card { border-left: 5px solid #673ab7; background: #f9f9f9; padding: 20px; margin-bottom: 15px; position: relative; }
+        .travel-tag { font-size: 0.8em; color: #777; margin-bottom: 20px; display: block; }
+        .sidebar { background: #eee; padding: 20px; border-radius: 8px; margin-top: 20px; }
+        .price { float: right; font-weight: bold; color: #2e7d32; }
+        .narrative-section { background: #fff5f8; border: 1px solid #f8bbd0; padding: 25px; border-radius: 8px; margin-bottom: 30px; line-height: 1.6; font-size: 1.15em; color: #444; font-style: italic; position: relative; border-left: 8px solid #f06292; }
+        .narrative-header { text-transform: uppercase; font-style: normal; font-weight: bold; color: #c2185b; font-size: 0.85em; margin-bottom: 10px; display: block; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <div class="theme-header">
+        <p style="text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0;">Date Theme</p>
+        <h1 id="plan-theme" style="margin-top: 10px;">{{ req.primary_plan.theme }}</h1>
+        <p><em id="plan-charm">"{{ req.primary_plan.charm_line }}"</em></p>
+    </div>
+
+    <button class="copy-btn" onclick="copyItinerary()">📋 Copy Plan to Clipboard</button>
+
+    <div class="narrative-section">
+        <span class="narrative-header">The Story of Your Date</span>
+        {{ req.primary_plan.narrative }}
+    </div>
+
+    <div class="content" id="itinerary-content">
+        <h2>The Itinerary</h2>
+        {% for activity in req.primary_plan.activities %}
+            <div class="activity-card">
+                <span class="price">${{ activity.estimated_cost }}</span>
+                <h3>{{ activity.name }}</h3>
+                <p>Type: {{ activity.activity_type.capitalize() }} | Vibe: {{ activity.vibe }}</p>
+                <p style="font-size: 0.9em; color: #555;"><strong>Why it fits:</strong> {{ activity.why_it_fits }}</p>
+            </div>
+            {% if activity.travel_time_to_next != "N/A" %}
+                <div class="travel-tag">
+                    <strong>The Flow:</strong> {{ activity.transition_note }}<br>
+                    ↓ Travel Estimate: {{ activity.travel_time_to_next }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    {% if req.backup_plan %}
+    <div class="content" style="margin-top: 50px; opacity: 0.8; border-top: 2px dashed #ccc; padding-top: 30px;">
+        <h2>Weather-Safe Backup Plan</h2>
+        <p><strong>Theme:</strong> {{ req.backup_plan.theme }}</p>
+        <div class="charm-line-box" style="margin-bottom: 15px; color: #673ab7;">
+            <strong>The Vibe:</strong> <em>"{{ req.backup_plan.charm_line }}"</em>
+        </div>
+        <p><strong>Logic:</strong> {{ req.backup_plan.why_this_plan }}</p>
+        {% for activity in req.backup_plan.activities %}
+            <div class="activity-card" style="border-left-color: #9e9e9e;">
+                <span class="price">${{ activity.estimated_cost }}</span>
+                <h3>{{ activity.name }}</h3>
+                <p>{{ activity.activity_type.capitalize() }} | {{ activity.vibe }}</p>
+                <p style="font-size: 0.9em; color: #555;"><strong>Why it fits:</strong> {{ activity.why_it_fits }}</p>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="sidebar">
+        <div class="why-plan-box" style="background: #fff; padding: 15px; border-radius: 5px; margin-bottom: 20px; border: 1px solid #ddd;">
+            <h3 style="margin-top: 0;">Why this plan works</h3>
+            <p>{{ req.primary_plan.why_this_plan }}</p>
+        </div>
+
+        <h3>Compatibility Summary</h3>
+        <div style="margin-bottom: 15px; display: flex; gap: 15px;">
+            <div>
+                <strong style="font-size: 1.1em;">Match: {{ req.shared_profile.match_score }}/100</strong>
+            </div>
+            <div>
+                <strong style="font-size: 1.1em; color: #9c27b0;">Chemistry: {{ req.shared_profile.chemistry_score }}/100</strong>
+            </div>
+        </div>
+        <p>{{ req.shared_profile.match_summary }}</p>
+
+        {% if req.shared_profile.compromise_explanation %}
+            <p><strong>The Compromise:</strong> {{ req.shared_profile.compromise_explanation }}</p>
+        {% endif %}
+        <p><strong>Total Estimated Budget:</strong> ${{ req.primary_plan.total_budget_estimate }}</p>
+    </div>
+
+    <p style="margin-top: 40px;"><a href="/">Create another plan</a></p>
+
+    <script src="{{ url_for('static', filename='js/itinerary_actions.js') }}"></script>
+</body>
+</html>

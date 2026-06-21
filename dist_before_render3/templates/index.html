@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chemistry Planner - Start Planning</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; line-height: 1.6; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 10px; }
+        .checkbox-group label { font-weight: normal; }
+        button { background: #e91e63; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; }
+        .flash { color: red; background: #fee; padding: 10px; border: 1px solid red; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Chemistry Planner</h1>
+    <p>Plan the perfect date by aligning your vibes.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="/create-request" method="post">
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="initiator_name" placeholder="E.g. Alex" required>
+        </div>
+        <div class="form-group">
+            <label>Where is the date happening?</label>
+            <input type="text" name="location" placeholder="City or area" required>
+        </div>
+        <div class="form-group">
+            <label>When?</label>
+            <input type="date" name="date" required>
+            <select name="time_window">
+                <option value="morning">Morning</option>
+                <option value="afternoon">Afternoon</option>
+                <option value="evening" selected>Evening</option>
+                <option value="late-night">Late Night</option>
+            </select>
+            <input type="number" name="duration" placeholder="Duration (hours)" value="2">
+            <select name="flexibility">
+                <option value="strict">Strict timing</option>
+                <option value="flexible" selected>Flexible timing</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Interests (What do you like?)</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="interests" value="food"> Food</label>
+                <label><input type="checkbox" name="interests" value="art"> Art</label>
+                <label><input type="checkbox" name="interests" value="music"> Music</label>
+                <label><input type="checkbox" name="interests" value="walking"> Walking</label>
+                <label><input type="checkbox" name="interests" value="cinema"> Cinema</label>
+                <label><input type="checkbox" name="interests" value="sports"> Sports</label>
+                <label><input type="checkbox" name="interests" value="books"> Books</label>
+                <label><input type="checkbox" name="interests" value="dancing"> Dancing</label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Avoid (What to skip?)</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="avoided_activities" value="loud-music"> Loud Music</label>
+                <label><input type="checkbox" name="avoided_activities" value="long-walks"> Long Walks</label>
+                <label><input type="checkbox" name="avoided_activities" value="crowds"> Heavy Crowds</label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Relationship Stage</label>
+            <select name="relationship_stage">
+                <option value="first date">First Date / New</option>
+                <option value="getting to know each other">Getting to know each other</option>
+                <option value="dating">Dating</option>
+                <option value="long-term">Long-term / Married</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Activity Level</label>
+            <select name="activity_level">
+                <option value="low">Low (Chill/Sitting)</option>
+                <option value="moderate" selected>Moderate (Walking/Exploring)</option>
+                <option value="high">High (Active/Sporty)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Dietary Preferences</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="dietary_preferences" value="vegan"> Vegan</label>
+                <label><input type="checkbox" name="dietary_preferences" value="vegetarian"> Vegetarian</label>
+                <label><input type="checkbox" name="dietary_preferences" value="gluten-free"> Gluten-Free</label>
+                <label><input type="checkbox" name="dietary_preferences" value="dairy-free"> Dairy-Free</label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>The Why (Intention)</label>
+            <select name="intention">
+                <option value="first date">First Date</option>
+                <option value="anniversary">Anniversary</option>
+                <option value="casual catch-up" selected>Casual Catch-up</option>
+                <option value="surprise date">Surprise Date</option>
+                <option value="trying something new">Trying Something New</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Vibe & Travel (The How)</label>
+            <select name="vibe">
+                <option value="romantic">Romantic</option>
+                <option value="playful">Playful</option>
+                <option value="relaxed" selected>Relaxed</option>
+                <option value="adventurous">Adventurous</option>
+                <option value="cultural">Cultural</option>
+                <option value="active">Active</option>
+            </select>
+            <select name="travel_preference">
+                <option value="walking only">Walking Only</option>
+                <option value="short taxi" selected>Short Taxi/Drive</option>
+                <option value="any distance">Any Distance</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Budget (Total Max $)</label>
+            <input type="number" name="budget" value="100">
+        </div>
+        <button type="submit">Create Invitation</button>
+    </form>
+</body>
+</html>

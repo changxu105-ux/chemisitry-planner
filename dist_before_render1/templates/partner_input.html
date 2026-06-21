@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chemistry Planner - Partner Input</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+    {% import 'macros.html' as macros %}
+    <h1>Join the Date Plan ✨</h1>
+    <p class="lead"><strong>{{ initiator_name }}</strong> invited you to help plan your date!</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="/partner/submit/{{ request_id }}" method="post" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label class="form-label">Your Name</label>
+            <input type="text" name="partner_name" class="form-control" placeholder="e.g. Sam" required>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Preferred Date & Time (Optional)</label>
+                <input type="datetime-local" name="preferred_datetime" class="form-control">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Travel Preference</label>
+                <select name="travel_preference" class="form-select">
+                    <option value="walking" selected>Walking distance only</option>
+                    <option value="short_drive">Short drive/uber (< 15 mins)</option>
+                    <option value="commute">Don't mind a commute</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Desired Vibe</label>
+                <select name="vibe" class="form-select">
+                    <option value="romantic">Romantic</option>
+                    <option value="playful">Playful</option>
+                    <option value="relaxed" selected>Relaxed</option>
+                    <option value="adventurous">Adventurous</option>
+                    <option value="cozy">Cozy</option>
+                    <option value="active">Active</option>
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Activity Level</label>
+                <select name="activity_level" class="form-select">
+                    <option value="low">Low (Chill/Sitting)</option>
+                    <option value="moderate" selected>Moderate (Walking)</option>
+                    <option value="high">High (Sporty/Active)</option>
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Dietary Preference</label>
+                <select name="dietary_preference" class="form-select">
+                    <option value="none" selected>No restrictions</option>
+                    <option value="vegan">Vegan</option>
+                    <option value="vegetarian">Vegetarian</option>
+                    <option value="gluten_free">Gluten-Free</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">What are you interested in?</label><br>
+            {{ macros.render_interest_checkboxes([
+                {'value': 'food', 'label': 'Food'},
+                {'value': 'art', 'label': 'Art'},
+                {'value': 'music', 'label': 'Music'},
+                {'value': 'walking', 'label': 'Walking'},
+                {'value': 'books', 'label': 'Books'},
+                {'value': 'sports', 'label': 'Sports'},
+                {'value': 'learning', 'label': 'Learning'},
+                {'value': 'cinema', 'label': 'Cinema'},
+                {'value': 'dancing', 'label': 'Dancing'},
+                {'value': 'markets', 'label': 'Markets'},
+                {'value': 'live_events', 'label': 'Live Events'}
+            ]) }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Anything you want to avoid?</label>
+            <textarea name="avoidances" class="form-control" rows="2" placeholder="e.g. Seafood, loud places, long walks..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Submit Preferences</button>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

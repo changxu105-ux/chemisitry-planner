@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chemistry Planner - Partner Preferences</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .info-box { background: #eef4fd; border: 1px solid #d6e6fb; padding: 16px; border-radius: var(--radius-lg); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    {% set active_step = 2 %}
+    {% include '_progress_tracker.html' %}
+
+    <h1>Join the Date Planning</h1>
+
+    <div class="info-box">
+        <strong>{{ req.initiator_name }}</strong> has invited you to plan a <strong>{{ req.intention }}</strong> in <strong>{{ req.location }}</strong>!
+        <br>They're thinking of a <em>{{ req.vibe }}</em> vibe. Now it's your turn to share your preferences.
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="/submit-partner-input/{{ req.id }}" method="post">
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="partner_name" placeholder="E.g. Sam" required>
+        </div>
+
+        <div class="form-group">
+            <label>When Are You Free?</label>
+            <div class="subfield-row">
+                <div class="subfield">
+                    <span class="subfield-label">Date</span>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="subfield">
+                    <span class="subfield-label">Time of Day</span>
+                    <select name="time_window">
+                        <option value="morning">Morning</option>
+                        <option value="afternoon">Afternoon</option>
+                        <option value="evening" selected>Evening</option>
+                        <option value="late-night">Late Night</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Interests (What do you like?)</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="interests" value="food"> Food</label>
+                <label><input type="checkbox" name="interests" value="art"> Art</label>
+                <label><input type="checkbox" name="interests" value="music"> Music</label>
+                <label><input type="checkbox" name="interests" value="walking"> Walking</label>
+                <label><input type="checkbox" name="interests" value="cinema"> Cinema</label>
+                <label><input type="checkbox" name="interests" value="sports"> Sports</label>
+                <label><input type="checkbox" name="interests" value="books"> Books</label>
+                <label><input type="checkbox" name="interests" value="dancing"> Dancing</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Vibe — What Mood Are You Going For?</label>
+            <select name="vibe">
+                <option value="romantic">Romantic</option>
+                <option value="playful">Playful</option>
+                <option value="relaxed" selected>Relaxed</option>
+                <option value="adventurous">Adventurous</option>
+                <option value="cultural">Cultural</option>
+                <option value="active">Active</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Activity Level</label>
+            <select name="activity_level">
+                <option value="low">Low — Relaxed &amp; Chill</option>
+                <option value="moderate" selected>Moderate — Walking &amp; Exploring</option>
+                <option value="high">High — Active &amp; Energetic</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Travel Preference (max distance between stops)</label>
+            <select name="travel_preference">
+                <option value="short walk">Walking Distance Only</option>
+                <option value="taxi" selected>Taxi / Rideshare</option>
+                <option value="public transport">Public Transport</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Dietary Preferences / Restrictions</label>
+            <div class="checkbox-group">
+                <label class="diet-none-toggle"><input type="checkbox" name="dietary_preferences" value="no_restrictions" checked> No Restrictions</label>
+                <label><input type="checkbox" name="dietary_preferences" value="vegetarian"> Vegetarian</label>
+                <label><input type="checkbox" name="dietary_preferences" value="vegan"> Vegan</label>
+                <label><input type="checkbox" name="dietary_preferences" value="gluten-free"> Gluten-Free</label>
+                <label><input type="checkbox" name="dietary_preferences" value="dairy-free"> Dairy-Free</label>
+                <label><input type="checkbox" name="dietary_preferences" value="halal"> Halal</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Anything You'd Like to Avoid?</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="avoided_activities" value="loud-music"> Loud Music</label>
+                <label><input type="checkbox" name="avoided_activities" value="long-walks"> Long Walks</label>
+                <label><input type="checkbox" name="avoided_activities" value="crowds"> Heavy Crowds</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Your Max Budget ($)</label>
+            <input type="number" name="budget" min="1" placeholder="100" value="100">
+            <p class="field-hint">We'll use the lower of your two budgets to keep things fair for both of you.</p>
+        </div>
+
+        <button type="submit" class="btn">Submit Preferences &rarr;</button>
+    </form>
+
+    <script src="{{ url_for('static', filename='js/form_helpers.js') }}"></script>
+</body>
+</html>

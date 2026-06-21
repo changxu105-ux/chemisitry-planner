@@ -1,0 +1,140 @@
+/* Chemistry Planner — shared design tokens & components */
+
+:root {
+  --color-primary: #e91e63;
+  --color-primary-dark: #ad1457;
+  --color-secondary: #673ab7;
+  --color-accent: #9c27b0;
+  --color-success: #4caf50;
+  --color-success-dark: #2e7d32;
+  --color-bg: #fffafc;
+  --color-surface: #ffffff;
+  --color-border: #f0e3ea;
+  --color-text: #2d2433;
+  --color-text-muted: #786f7d;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(103, 33, 71, 0.08);
+  --shadow-md: 0 6px 20px rgba(103, 33, 71, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  max-width: 700px;
+  margin: 32px auto;
+  padding: 0 20px 60px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 { color: var(--color-text); }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: 11px 22px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95em;
+  text-decoration: none;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+  box-shadow: var(--shadow-sm);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-secondary { background: var(--color-secondary); }
+.btn-success { background: var(--color-success); }
+.btn-ghost { background: #fff; color: var(--color-text-muted); border: 1px solid var(--color-border); box-shadow: none; }
+
+/* ---- Forms ---- */
+.form-group { margin-bottom: 16px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.95em; }
+input, select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 0.95em;
+  background: var(--color-surface);
+}
+input:focus, select:focus { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.checkbox-group { display: flex; flex-wrap: wrap; gap: 10px; }
+.checkbox-group label { font-weight: normal; }
+.checkbox-group label.diet-none-toggle { font-weight: 600; color: var(--color-primary-dark); }
+.field-hint { font-size: 0.8em; color: var(--color-text-muted); margin: 4px 0 0; font-weight: normal; }
+
+.subfield-row { display: flex; gap: 10px; margin-bottom: 8px; }
+.subfield { flex: 1; }
+.subfield-label { display: block; font-size: 0.78em; font-weight: 600; color: var(--color-text-muted); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.3px; }
+
+/* ---- Flash messages ---- */
+.flash { color: #b71c1c; background: #fdecea; padding: 10px 14px; border: 1px solid #f5c6cb; border-radius: var(--radius); margin-bottom: 20px; }
+
+/* ---- Cards ---- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+}
+
+/* ---- Progress Tracker ---- */
+.progress-tracker {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  padding: 18px 8px;
+}
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 64px;
+  text-align: center;
+}
+.progress-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85em;
+  font-weight: 700;
+  background: #f0e3ea;
+  color: var(--color-text-muted);
+  border: 2px solid #f0e3ea;
+}
+.progress-label {
+  margin-top: 6px;
+  font-size: 0.75em;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+.progress-connector {
+  flex: 1 1 auto;
+  height: 2px;
+  background: #f0e3ea;
+  margin-top: 15px;
+}
+.progress-step.is-done .progress-circle {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+.progress-step.is-done .progress-label { color: var(--color-primary-dark); }
+.progress-step.is-active .progress-circle {
+  background: #fff;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.progress-step.is-active .progress-label { color: var(--color-text); }
+.progress-connector.is-done { background: var(--color-primary); }

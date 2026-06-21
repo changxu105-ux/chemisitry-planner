@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chemistry Planner - Start Planning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% set active_step = 1 %}
+    {% include '_progress_tracker.html' %}
+
+    <h1>Chemistry Planner</h1>
+    <p>Plan the perfect date by aligning your vibes.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="/create-request" method="post">
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="initiator_name" placeholder="E.g. Alex" required>
+        </div>
+        <div class="form-group">
+            <label>Where is the date happening?</label>
+            <input type="text" name="location" placeholder="E.g. London" required>
+        </div>
+        <div class="form-group">
+            <label>When's the Date?</label>
+            <div class="subfield-row">
+                <div class="subfield">
+                    <span class="subfield-label">Date</span>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="subfield">
+                    <span class="subfield-label">Time of Day</span>
+                    <select name="time_window">
+                        <option value="morning">Morning</option>
+                        <option value="afternoon">Afternoon</option>
+                        <option value="evening" selected>Evening</option>
+                        <option value="late-night">Late Night</option>
+                    </select>
+                </div>
+            </div>
+            <div class="subfield-row">
+                <div class="subfield">
+                    <span class="subfield-label">Duration (hours)</span>
+                    <input type="number" name="duration" min="1" max="12" placeholder="2" value="2">
+                </div>
+                <div class="subfield">
+                    <span class="subfield-label">Flexibility</span>
+                    <select name="flexibility">
+                        <option value="strict">Strict timing</option>
+                        <option value="flexible" selected>Flexible timing</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Interests (What do you like?)</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="interests" value="food"> Food</label>
+                <label><input type="checkbox" name="interests" value="art"> Art</label>
+                <label><input type="checkbox" name="interests" value="music"> Music</label>
+                <label><input type="checkbox" name="interests" value="walking"> Walking</label>
+                <label><input type="checkbox" name="interests" value="cinema"> Cinema</label>
+                <label><input type="checkbox" name="interests" value="sports"> Sports</label>
+                <label><input type="checkbox" name="interests" value="books"> Books</label>
+                <label><input type="checkbox" name="interests" value="dancing"> Dancing</label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Vibe — What Mood Are You Going For?</label>
+            <select name="vibe">
+                <option value="romantic">Romantic</option>
+                <option value="playful">Playful</option>
+                <option value="relaxed" selected>Relaxed</option>
+                <option value="adventurous">Adventurous</option>
+                <option value="cultural">Cultural</option>
+                <option value="active">Active</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Activity Level</label>
+            <select name="activity_level">
+                <option value="low">Low — Relaxed &amp; Chill</option>
+                <option value="moderate" selected>Moderate — Walking &amp; Exploring</option>
+                <option value="high">High — Active &amp; Energetic</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Travel Preference (max distance between stops)</label>
+            <select name="travel_preference">
+                <option value="short walk">Walking Distance Only</option>
+                <option value="taxi" selected>Taxi / Rideshare</option>
+                <option value="public transport">Public Transport</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Dietary Preferences / Restrictions</label>
+            <div class="checkbox-group">
+                <label class="diet-none-toggle"><input type="checkbox" name="dietary_preferences" value="no_restrictions" checked> No Restrictions</label>
+                <label><input type="checkbox" name="dietary_preferences" value="vegetarian"> Vegetarian</label>
+                <label><input type="checkbox" name="dietary_preferences" value="vegan"> Vegan</label>
+                <label><input type="checkbox" name="dietary_preferences" value="gluten-free"> Gluten-Free</label>
+                <label><input type="checkbox" name="dietary_preferences" value="dairy-free"> Dairy-Free</label>
+                <label><input type="checkbox" name="dietary_preferences" value="halal"> Halal</label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Anything You'd Like to Avoid?</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="avoided_activities" value="loud-music"> Loud Music</label>
+                <label><input type="checkbox" name="avoided_activities" value="long-walks"> Long Walks</label>
+                <label><input type="checkbox" name="avoided_activities" value="crowds"> Heavy Crowds</label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Relationship Stage</label>
+            <select name="relationship_stage">
+                <option value="first date" selected>First Date / New</option>
+                <option value="getting to know each other">Getting to know each other</option>
+                <option value="dating">Dating</option>
+                <option value="long-term">Long-term / Married</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>What's the Occasion? (The Why)</label>
+            <select name="intention">
+                <option value="first date">First Date</option>
+                <option value="anniversary">Anniversary</option>
+                <option value="casual catch-up" selected>Casual Catch-up</option>
+                <option value="surprise date">Surprise Date</option>
+                <option value="trying something new">Trying Something New</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Your Max Budget ($)</label>
+            <input type="number" name="budget" min="1" placeholder="100" value="100">
+            <p class="field-hint">We'll use the lower of your two budgets to keep things fair for both of you.</p>
+        </div>
+        <button type="submit" class="btn">Create Invitation &rarr;</button>
+    </form>
+
+    <script src="{{ url_for('static', filename='js/form_helpers.js') }}"></script>
+</body>
+</html>

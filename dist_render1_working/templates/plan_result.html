@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Date Plan</title>
+    <style>
+        body { font-family: sans-serif; max-width: 700px; margin: 40px auto; padding: 20px; background: #fdfdfd; }
+        .copy-btn { float: right; background: #e91e63; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 0.8em; }
+        .copy-btn:hover { background: #c2185b; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 10px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .theme { color: #e91e63; font-size: 2em; margin-bottom: 5px; }
+        .score-badge { display: inline-block; padding: 5px 15px; border-radius: 20px; background: #eee; margin-right: 10px; font-weight: bold; }
+        .activity { border-left: 4px solid #e91e63; padding-left: 15px; margin: 20px 0; }
+        .summary { font-style: italic; color: #555; border-top: 1px solid #eee; padding-top: 15px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="card" id="primary-plan">
+        <button class="copy-btn" onclick="copyPlan('primary-plan')">Copy Plan</button>
+        <div class="theme">{{ plan.primary.theme }}</div>
+        <p><strong>"{{ plan.primary.charm_line }}"</strong></p>
+        
+        <div style="margin-bottom: 20px;">
+            <div class="score-badge" style="background: #e1f5fe; border: 1px solid #03a9f4;" title="How well your preferences align">
+                Preference Match: {{ plan.primary.match_score }}%
+            </div>
+            <div class="score-badge" style="background: #fce4ec; border: 1px solid #e91e63;" title="The emotional potential of this specific itinerary">
+                Chemistry Score: {{ plan.primary.chemistry_score }}%
+            </div>
+        </div>
+
+        <h3>The Itinerary</h3>
+        {% for act in plan.primary.activities %}
+        <div class="activity">
+            <strong>{{ act.name if act.name else act.title }}</strong><br>
+            <span>Type: {{ act.type }} | Location: {{ act.location }}</span>
+            {% if act.justification %}
+            <div style="font-size: 0.85em; color: #666; margin-top: 4px;"><em>Why: {{ act.justification }}</em></div>
+            {% endif %}
+        </div>
+        {% if not loop.last and plan.primary.travel_estimates %}
+        <p style="margin: -10px 0 10px 20px; color: #888; font-size: 0.9em;">
+            &nbsp; ↓ <em>{{ plan.primary.travel_estimates[loop.index0] }}</em>
+        </p>
+        {% endif %}
+        {% endfor %}
+        <p><strong>Estimated Budget:</strong> ${{ plan.primary.budget_estimate }}</p>
+
+        <div class="summary">
+            <h4>Why this works:</h4>
+            <p>{{ plan.primary.why_this_plan }}</p>
+            
+            <h4>Preference Match Summary:</h4>
+            <p>{{ summary if summary else "No summary available." }}</p>
+        </div>
+    </div>
+
+    <div class="card" id="backup-plan" style="margin-top: 30px; border-style: dashed; background: #f0f4f8;">
+        <button class="copy-btn" onclick="copyPlan('backup-plan')">Copy Plan</button>
+        <h3 style="margin-top: 0;">Backup Plan (Weather Safe)</h3>
+        <p><strong>Theme: {{ plan.backup.theme }}</strong></p>
+        {% for act in plan.backup.activities %}
+        <div class="activity" style="border-left-color: #607d8b;">
+            <strong>{{ act.name if act.name else act.title }}</strong><br>
+            <small>{{ act.type }}</small>
+            {% if act.justification %}
+            <div style="font-size: 0.8em; color: #777;"><em>{{ act.justification }}</em></div>
+            {% endif %}
+        </div>
+        {% if not loop.last and plan.backup.travel_estimates %}
+        <p style="margin: -10px 0 10px 20px; color: #888; font-size: 0.8em;">
+            &nbsp; ↓ <em>{{ plan.backup.travel_estimates[loop.index0] }}</em>
+        </p>
+        {% endif %}
+        {% endfor %}
+        <div class="summary" style="border-top: 1px dashed #ccc;">
+            <h4>Why this works:</h4>
+            <p>{{ plan.backup.why_this_plan }}</p>
+        </div>
+    </div>
+    <p style="text-align:center;"><a href="/">Plan another date</a></p>
+
+    <script>
+        function copyPlan(containerId) {
+            const container = document.getElementById(containerId);
+            const btn = container.querySelector('.copy-btn');
+            
+            // Extract text and clean it up for clipboard
+            let text = "";
+            const theme = container.querySelector('.theme') || container.querySelector('h3');
+            const charm = container.querySelector('p strong');
+            const activities = container.querySelectorAll('.activity');
+            
+            text += "Date Plan: " + theme.innerText.trim() + "\n";
+            if (charm) text += charm.innerText.trim() + "\n\n";
+            
+            text += "Itinerary:\n";
+            activities.forEach((act, index) => {
+                text += (index + 1) + ". " + act.innerText.replace(/\s+/g, ' ').trim() + "\n";
+            });
+
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "Copied!";
+                btn.style.background = "#4caf50";
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = "";
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Could not copy text to clipboard.');
+            });
+        }
+    </script>
+</body>
+</html>

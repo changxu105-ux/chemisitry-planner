@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Share Your Date Request</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { text-align: center; }
+        .copy-box { background: var(--color-surface); border: 1px solid var(--color-border); padding: 20px; border-radius: var(--radius-lg); margin-top: 20px; word-break: break-all; box-shadow: var(--shadow-sm); }
+    </style>
+</head>
+<body>
+    {% set active_step = 1 %}
+    {% include '_progress_tracker.html' %}
+
+    <h1>Invite Your Partner</h1>
+    <p>Your date request has been created! Copy the message below and send it to your partner.</p>
+
+    <div class="copy-box" id="inviteMsg">
+        {{ invitation }}
+    </div>
+
+    <button class="btn" onclick="copyInvite()">📋 Copy to Clipboard</button>
+    <br><br>
+    <a href="/" class="btn btn-ghost">Start Over</a>
+
+    <script>
+        function copyInvite() {
+            const text = document.getElementById('inviteMsg').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Invitation copied to clipboard!');
+            }).catch(err => {
+                console.error('Error in copying text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

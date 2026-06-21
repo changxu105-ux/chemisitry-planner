@@ -1,0 +1,78 @@
+[00:00:03] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 1:
+           - :App: should allow :Initiator: to create a :DateRequest:.
+           -------------------------------------
+[00:00:19] INFO codeplain: Refactoring the generated code...
+[00:00:20] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 2:
+           - :DateRequest: should capture when, who, what, how, and why.
+           -------------------------------------
+[00:00:49] INFO codeplain: Refactoring the generated code...
+[00:00:50] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 3:
+           - :DateRequest: should include :DateTimePreference:, :Location:, :Budget:, :Interest:, :Vibe:, relationship stage, activity level, :TravelPreference:, dietary preference, :AvoidedActivity:, and :DateIntention:.
+           -------------------------------------
+[00:01:00] INFO codeplain: Refactoring the generated code...
+[00:01:02] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 4:
+           - :App: should validate that :DateRequest: includes :Location:, :DateTimePreference:, :Budget:, and at least one :Interest:.
+           -------------------------------------
+[00:01:13] INFO codeplain: Refactoring the generated code...
+[00:01:15] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 5:
+           - :App: should allow :Initiator: to create a :PartnerInputRequest:.
+           -------------------------------------
+[00:01:30] INFO codeplain: Refactoring the generated code...
+[00:01:31] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 6:
+           - :PartnerInputRequest: should generate a shareable invitation message.
+           -------------------------------------
+[00:01:53] INFO codeplain: Refactoring the generated code...
+[00:01:54] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 7:
+           - :PartnerInputRequest: should ask :Partner: for preferred date or time, interests, vibe, activity level, travel preference, dietary preference, and :AvoidedActivity:.
+           -------------------------------------
+[00:02:32] INFO codeplain: Refactoring the generated code...
+[00:02:33] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 8:
+           - :App: should allow :Partner: to submit :PartnerPreference:.
+           -------------------------------------
+[00:02:52] INFO codeplain: Refactoring the generated code...
+[00:02:54] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 9:
+           - :App: should combine :DateRequest: and :PartnerPreference: into :SharedPreferenceProfile:.
+           -------------------------------------
+[00:03:03] INFO codeplain: Refactoring the generated code...
+[00:03:04] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 10:
+           - :App: should identify :SharedInterest: items before generating :DatePlan:.
+           -------------------------------------
+[00:03:15] INFO codeplain: Refactoring the generated code...
+[00:03:16] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 11:
+           - :App: should identify :PreferenceConflict: items before generating :DatePlan:.
+           -------------------------------------
+[00:03:24] INFO codeplain: Refactoring the generated code...
+[00:03:35] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 12:
+           - :App: should create :PreferenceMatchSummary: from shared interests, conflicts, date intention, activity level, budget, travel preference, and avoided activities.
+           -------------------------------------
+[00:03:43] INFO codeplain: Refactoring the generated code...
+[00:03:54] INFO codeplain: -------------------------------------
+           Module: chemistry-planner
+           Rendering functionality 13:
+           - :App: should calculate :PreferenceMatchScore: before calculating :ChemistryScore:.
+           -------------------------------------
+[00:04:37] ERROR codeplain: Rendering credit balance too low. Please visit https://platform.codeplain.ai and upgrade to the PRO plan to get 500 credits as part of your monthly subscription.

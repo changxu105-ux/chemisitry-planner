@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invitation Sent</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; text-align: center; }
+        .share-box { border: 2px dashed #ccc; padding: 20px; background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>Request Created!</h1>
+    <p>Copy the message below and send it to your partner.</p>
+    <div class="share-box">
+        <p><strong>Copy and send this message:</strong></p>
+        <p id="invitation-text">"Hey! I'm using Chemistry Planner to organize our date in <strong>{{ location }}</strong>. 
+        Add your preferences here so we can find the perfect spot: <br>
+        <code>http://localhost:5000/partner-input/{{ request_id }}</code>"</p>
+        <button onclick="copyInvite()">Copy to Clipboard</button>
+    </div>
+
+    <script>
+        function copyInvite() {
+            const text = document.getElementById('invitation-text').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Invitation message copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+    <p><a href="/">Back to Start</a></p>
+</body>
+</html>
